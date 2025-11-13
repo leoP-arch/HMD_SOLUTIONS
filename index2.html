@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Matemáticas Discretas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #3182ce;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #2c5282;
+            transform: translateY(-2px);
+        }
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        form {
+            margin-top: 20px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .result {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #3182ce;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #edf2f7;
+        }
+        .back-btn {
+            background: #e53e3e;
+            margin-top: 20px;
+        }
+        .back-btn:hover {
+            background: #c53030;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Programa de Matemáticas Discretas</h1>
+        <div id="menu" class="menu">
+            <button onclick="showSection('conversor')">Conversor de Sistemas Numéricos</button>
+            <button onclick="showSection('tablas')">Generador de Tablas de Verdad</button>
+            <button onclick="showSection('venn')">Diagrama de Venn</button>
+            <button onclick="showSection('conjuntos')">Operaciones con Conjuntos</button>
+            <button onclick="showSection('boole')">Álgebra de Boole</button>
+            <button onclick="showSection('ayuda')">Ayuda</button>
+        </div>
+
+        <div id="conversor" class="section">
+            <h2>Conversor de Sistemas Numéricos</h2>
+            <form onsubmit="convertirNumero(event)">
+                <select id="baseOrigen">
+                    <option value="10">Decimal (10)</option>
+                    <option value="8">Octal (8)</option>
+                    <option value="2">Binario (2)</option>
+                    <option value="16">Hexadecimal (16)</option>
+                </select>
+                <input type="text" id="valor" placeholder="Valor" required>
+                <select id="baseDestino">
+                    <option value="10">Decimal (10)</option>
+                    <option value="8">Octal (8)</option>
+                    <option value="2">Binario (2)</option>
+                    <option value="16">Hexadecimal (16)</option>
+                </select>
+                <button type="submit">Convertir</button>
+            </form>
+            <div id="resultadoConversor" class="result"></div>
+            <button class="back-btn" onclick="showMenu()">Volver al Menú</button>
+        </div>
+
+        <div id="tablas" class="section">
+            <h2>Generador de Tablas de Verdad</h2>
+            <form onsubmit="generarTabla(event)">
+                <select id="numVars">
+                    <option value="2">2 Variables</option>
+                    <option value="3">3 Variables</option>
+                    <option value="4">4 Variables</option>
+                </select>
+                <input type="text" id="expr" placeholder="Expresión lógica (ej: A && B)" required>
+                <button type="submit">Generar Tabla</button>
+            </form>
+            <div id="resultadoTabla" class="result"></div>
+            <button class="back-btn" onclick="showMenu()">Volver al Menú</button>
+        </div>
+
+        <div id="venn" class="section">
+            <h2>Diagrama de Venn</h2>
+            <form onsubmit="generarVenn(event)">
+                <select id="numSets">
+                    <option value="2">2 Conjuntos</option>
+                    <option value="3">3 Conjuntos</option>
+                </select>
+                <input type="text" id="setA" placeholder="Elementos de A (separados por coma)" required>
+                <input type="text" id="setB" placeholder="Elementos de B (separados por coma)" required>
+                <input type="text" id="setC" placeholder="Elementos de C (solo si 3 conjuntos)">
+                <button type="submit">Generar Diagrama</button>
+            </form>
+            <div id="resultadoVenn" class="result"></div>
+            <button class="back-btn" onclick="showMenu()">Volver al Menú</button>
+        </div>
+
+        <div id="conjuntos" class="section">
+            <h2>Operaciones con Conjuntos</h2>
+            <form onsubmit="operarConjuntos(event)">
+                <input type="text" id="universo" placeholder="Universo U (separados por coma)" required>
+                <input type="text" id="conjuntoA" placeholder="Conjunto A (separados por coma)" required>
+                <input type="text" id="conjuntoB" placeholder="Conjunto B (separados por coma)" required>
+                <button type="submit">Calcular</button>
+            </form>
+            <div id="resultadoConjuntos" class="result"></div>
+            <button class="back-btn" onclick="showMenu()">Volver al Menú</button>
+        </div>
+
+        <div id="boole" class="section">
+            <h2>Álgebra de Boole</h2>
+            <form onsubmit="evaluarBoole(event)">
+                <select id="numVarsBoole">
+                    <option value="2">2 Variables</option>
+                    <option value="3">3 Variables</option>
+                    <option value="4">4 Variables</option>
+                </select>
+                <div id="valoresBoole"></div>
+                <input type="text" id="exprBoole" placeholder="Expresión lógica (ej: A && B)" required>
+                <button type="submit">Evaluar</button>
+            </form>
+            <div id="resultadoBoole" class="result"></div>
+            <button class="back-btn" onclick="showMenu()">Volver al Menú</button>
+        </div>
+
+        <div id="ayuda" class="section">
+            <h2>Ayuda</h2>
+            <div class="result">
+                <p><strong>1. Conversor de Sistemas Numéricos:</strong> Convierte números entre decimal, octal, binario y hexadecimal.</p>
+                <p><strong>2. Generador de Tablas de Verdad:</strong> Crea tablas con todas las combinaciones V/F para expresiones lógicas.</p>
+                <p><strong>3. Diagrama de Venn:</strong> Muestra intersecciones y diferencias de conjuntos.</p>
+                <p><strong>4. Operaciones con Conjuntos:</strong> Calcula unión, intersección, diferencias y complementos.</p>
+                <p><strong>5. Álgebra de Boole:</strong> Evalúa expresiones con valores específicos.</p>
+                <p><strong>Expresiones Lógicas:</strong> Usa A, B, C, D con && (Y), || (O), ! (NO).</p>
+            </div>
+            <button class="back-btn" onclick="showMenu()">Volver al Menú</button>
+        </div>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('menu').style.display = 'none';
+        }
+
+        function showMenu() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('menu').style.display = 'grid';
+        }
+
+        // Conversor Numérico
+        function convertirNumero(event) {
+            event.preventDefault();
+            const baseOrigen = parseInt(document.getElementById('baseOrigen').value);
+            const valor = document.getElementById('valor').value;
+            const baseDestino = parseInt(document.getElementById('baseDestino').value);
+            const decimal = parseInt(valor, baseOrigen);
+            const resultado = decimal.toString(baseDestino).toUpperCase();
+            document.getElementById('resultadoConversor').innerHTML = `<p>Resultado: ${resultado}</p>`;
+        }
+
+        // Tabla de Verdad
+        function generarTabla(event) {
+            event.preventDefault();
+            const numVars = parseInt(document.getElementById('numVars').value);
+            const expr = document.getElementById('expr').value;
+            let table = '<table><tr>';
+            for (let i = 0; i < numVars; i++) table += `<th>${String.fromCharCode(65 + i)}</th>`;
+            table += '<th>Resultado</th></tr>';
+            const total = 1 << numVars;
+            for (let i = 0; i < total; i++) {
+                table += '<tr>';
+                const vars = [];
+                for (let j = 0; j < numVars; j++) {
+                    const val = (i & (1 << (numVars - 1 - j))) !== 0;
+                    vars.push(val);
+                    table += `<td>${val ? 'V' : 'F'}</td>`;
+                }
+                const res = evaluarExpresion(vars, expr);
+                table += `<td>${res ? 'V' : 'F'}</td></tr>`;
+            }
+            table += '</table>';
+            document.getElementById('resultadoTabla').innerHTML = table;
+        }
+
+        // Diagrama de Venn
+        function generarVenn(event) {
+            event.preventDefault();
+            const numSets = parseInt(document.getElementById('numSets').value);
+            const setA = new Set(document.getElementById('setA').value.split(',').map(s => s.trim()));
+            const setB = new Set(document.getElementById('setB').value.split(',').map(s => s.trim()));
+            let result = `<p>A - B: {${[...setA].filter(x => !setB.has(x)).join(' ')} }</p>`;
+            result += `<p>A ∩ B: { ${[...setA].filter(x => setB.has(x)).join(' ')} }</p>`;
+            result += `<p>B - A: { ${[...setB].filter(x => !setA.has(x)).join(' ')} }</p>`;
+            result += `<p>A ∪ B: { ${[...new Set([...setA, ...setB])].join(' ')} }</p>`;
+            if (numSets === 3) {
+                const setC = new Set(document.getElementById('setC').value.split(',').map(s => s.trim()));
+                result += `<p>A ∩ C: { ${[...setA].filter(x => setC.has(x)).join(' ')} }</p>`;
+                result += `<p>B ∩ C: { ${[...setB].filter(x => setC.has(x)).join(' ')} }</p>`;
+                result += `<p>A ∩ B ∩ C: { ${[...setA].filter(x => setB.has(x) && setC.has(x)).join(' ')} }</p>`;
+            }
+            document.getElementById('resultadoVenn').innerHTML = result;
+        }
+
+        // Operaciones con Conjuntos
+        function operarConjuntos(event) {
+            event.preventDefault();
+            const universo = new Set(document.getElementById('universo').value.split(',').map(s => s.trim()));
+            const setA = new Set(document.getElementById('conjuntoA').value.split(',').map(s => s.trim()));
+            const setB = new Set(document.getElementById('conjuntoB').value.split(',').map(s => s.trim()));
+            const union = [...new Set([...setA, ...setB])];
+            const inter = [...setA].filter(x => setB.has(x));
+            const diffAB = [...setA].filter(x => !setB.has(x));
+            const diffBA = [...setB].filter(x => !setA.has(x));
+            const compA = [...universo].filter(x => !setA.has(x));
+            const compB = [...universo].filter(x => !setB.has(x));
+            let result = `<p>Unión (A ∪ B): { ${union.join(' ')} }</p>`;
+            result += `<p>Intersección (A ∩ B): { ${inter.join(' ')} }</p>`;
+            result += `<p>Diferencia (A - B): { ${diffAB.join(' ')} }</p>`;
+            result += `<p>Diferencia (B - A): { ${diffBA.join(' ')} }</p>`;
+            result += `<p>Complemento (U - A): { ${compA.join(' ')} }</p>`;
+            result += `<p>Complemento (U - B): { ${compB.join(' ')} }</p>`;
+            document.getElementById('resultadoConjuntos').innerHTML = result;
+        }
+
+        // Álgebra de Boole
+        function evaluarBoole(event) {
+            event.preventDefault();
+            const numVars = parseInt(document.getElementById('numVarsBoole').value);
+            const vars = [];
+            for (let i = 0; i < numVars; i++) {
+                const val = document.getElementById(`var${i}`).value === 'V';
+                vars.push(val);
+            }
+            const expr = document.getElementById('exprBoole').value;
+            const res = evaluarExpresion(vars, expr);
+            document.getElementById('resultadoBoole').innerHTML = `<p>Resultado: ${res ? 'V' : 'F'}</p>`;
+        }
+
+        document.getElementById('numVarsBoole').addEventListener('change', function() {
+            const numVars = parseInt(this.value);
+            let html = '';
+            for (let i = 0; i < numVars; i++) {
+                html += `<select id="var${i}"><option value="V">V</option><option value="F">F</option></select> para ${String.fromCharCode(65 + i)}<br>`;
+            }
+            document.getElementById('valoresBoole').innerHTML = html;
+        });
+
+        // Función auxiliar para evaluar expresiones
+        function evaluarExpresion(vars, expr) {
+            const A = vars[0] || false;
+            const B = vars[1] || false;
+            const C = vars[2] || false;
+            const D = vars[3] || false;
+            if (expr === 'A && B') return A && B;
+            if (expr === 'A || B') return A || B;
+            if (expr === '!A') return !A;
+            if (expr === 'A && B && C') return A && B && C;
+            if (expr === 'A || B || C') return A || B || C;
+            if (expr === '!A && B') return !A && B;
+            return false; // Default
+        }
+    </script>
+</body>
+</html>

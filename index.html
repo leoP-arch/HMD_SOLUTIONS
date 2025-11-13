@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación del Equipo 5 - HMD SOLUTIONS</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            animation: fadeIn 1s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .member {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #3182ce;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .member h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        .member p {
+            color: #718096;
+            font-size: 14px;
+        }
+        button {
+            background: #3182ce;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.3s ease, transform 0.2s ease;
+            margin-top: 30px;
+        }
+        button:hover {
+            background: #2c5282;
+            transform: scale(1.05);
+        }
+        .project-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: #edf2f7;
+            border-radius: 10px;
+        }
+        .project-info h2 {
+            color: #4a5568;
+        }
+        .project-info p {
+            color: #718096;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Presentación del Equipo 5</h1>
+        <p>Equipo encargado del desarrollo del proyecto HMD SOLUTIONS: Un programa interactivo y educativo para conversiones numéricas, tablas de verdad, diagramas de Venn, operaciones con conjuntos y álgebra de Boole.</p>
+        
+        <div class="team">
+            <div class="member">
+                <h3>Miembro 1: Leonardo Pérez López</h3>
+                <p>Rol: Desarrollador Principal<br>Contribución: creacion del programa en C++ y conversión a web<br>contribucion extra: implementador de la seccion ayuda para usar como guia para los demas usuarios</p>
+            </div>
+            <div class="member">
+                <h3>Miembro 2: Manuel Chang Sarmiento</h3>
+                <p>Rol: planificador de operaciones<br>Especialidad: operaciones con conjuntos<br>Contribución: planeacion de las operaciones con conjuntos.</p>
+            </div>
+            <div class="member">
+                <h3>Miembro 3: Francisco Emiliano Espinosa Molina</h3>
+                <p>Rol: planificador de diagramas de venn<br>Especialidad: Pruebas y Matemáticas<br>Contribución: Validación de conjuntos </p>
+            </div>
+            <div class="member">
+                <h3>Miembro 4: Yaritza Gómez Hernandez</h3>
+                <p>Rol: diseñadora web<br>Especialidad: Diseño frontend<br>Contribución: Desarrollo de diseño web dibujado</p>
+            </div>
+            <div class="member">
+                <h3>Miembro 5: Ivan López Sanchez</h3>
+                <p>Rol: planificador de tablas de verdad<br>Especialidad: operaciones con tablas de verdad<br>Contribución: planeacion de generador de tablas de verdad.</p>
+            </div>
+            <div class="member">
+                <h3>Miembro 6: William Selvas Vásquez</h3>
+                <p>Rol: planificador de algebra booleana<br>Especialidad: Álgebra de Boole<br>Contribución: Investigación y planificacion de seccion algebra booleana</p>
+            </div>
+            <div class="member">
+                <h3>Miembro 7: Kevyn Zoar Calvo López</h3>
+                <p>Rol: planificador de conversion de sistemas numericos<br>Especialidad: conversiones numericas<br>Contribución: planificador y depurador de la seccion de conversiones de los sistemas numericos</p>
+            </div>
+        </div>
+        
+        <div class="project-info">
+            <h2>Sobre el Proyecto HMD SOLUTIONS</h2>
+            <p>Este proyecto transforma un programa de consola en C++ en una aplicación web interactiva. Incluye herramientas para matemáticas discretas, con un diseño profesional y animaciones para una experiencia de usuario óptima. El objetivo es facilitar el aprendizaje y la práctica de conceptos como álgebra de Boole, conjuntos y conversiones numéricas.</p>
+            <p>Tecnologías utilizadas: HTML, CSS, JavaScript (sin frameworks externos para simplicidad).</p>
+            <p>Maestro supervisor: Octavio Morales Jiménez.</p>
+        </div>
+        
+        <button onclick="goToApp()">Ir a la Aplicación</button>
+    </div>
+
+    <script>
+        function goToApp() {
+            // Redirección suave con animación
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'index2.html';
+            }, 500);
+        }
+    </script>
+</body>
+</html>
